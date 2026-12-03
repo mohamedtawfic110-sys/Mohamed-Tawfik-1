@@ -442,7 +442,7 @@ function go(){var h=(location.hash||'').slice(1);if(/-en$/.test(h)&&m[h.slice(0,
         <textarea id="f-notes" name="notes" rows="3"></textarea>
       </div>
       <p class="err" role="alert" hidden></p>
-      <button class="btn btn-solid submit" type="submit"><span class="l-ar">مراجعة البيانات</span><span class="l-en">Review details</span></button>
+      <button class="btn btn-solid submit" type="submit"><span class="l-ar">إرسال</span><span class="l-en">Submit</span></button>
 
       <div class="review" hidden>
         <p class="review-title"><span class="l-ar">راجع بياناتك وابعتها</span><span class="l-en">Check your details and send</span></p>
@@ -511,7 +511,7 @@ function go(){var h=(location.hash||'').slice(1);if(/-en$/.test(h)&&m[h.slice(0,
           <textarea id="c-notes" name="notes" rows="3"></textarea>
         </div>
         <p class="err" role="alert" hidden></p>
-        <button class="btn btn-solid submit" type="submit"><span class="l-ar">مراجعة البيانات</span><span class="l-en">Review details</span></button>
+        <button class="btn btn-solid submit" type="submit"><span class="l-ar">إرسال</span><span class="l-en">Submit</span></button>
         <div class="review" hidden>
           <p class="review-title"><span class="l-ar">راجع البيانات وابعتها</span><span class="l-en">Check the details and send</span></p>
           <pre class="summary"></pre>
@@ -560,7 +560,7 @@ function go(){var h=(location.hash||'').slice(1);if(/-en$/.test(h)&&m[h.slice(0,
         <fieldset class="field"><legend><span class="l-ar">محتاجين إيه؟</span><span class="l-en">What do you need?</span> <b class="req">*</b></legend><div class="seg po-seg"><label><input type="checkbox" id="po-s-payroll" name="po-svc" value="حساب المرتبات كل شهر" data-en="Monthly payroll calculation" checked> <span class="l-ar">حساب المرتبات كل شهر</span><span class="l-en">Monthly payroll calculation</span></label><label><input type="checkbox" id="po-s-ins" name="po-svc" value="التأمينات الاجتماعية" data-en="Social insurance" checked> <span class="l-ar">التأمينات الاجتماعية</span><span class="l-en">Social insurance</span></label><label><input type="checkbox" id="po-s-tax" name="po-svc" value="ضريبة كسب العمل" data-en="Payroll tax" checked> <span class="l-ar">ضريبة كسب العمل</span><span class="l-en">Payroll tax</span></label><label><input type="checkbox" id="po-s-bank" name="po-svc" value="كشف التحويل للبنك" data-en="Bank transfer sheet"> <span class="l-ar">كشف التحويل للبنك</span><span class="l-en">Bank transfer sheet</span></label><label><input type="checkbox" id="po-s-rep" name="po-svc" value="تقارير للإدارة" data-en="Management reports"> <span class="l-ar">تقارير للإدارة</span><span class="l-en">Management reports</span></label></div></fieldset>
         <div class="field"><label for="po-notes"><span class="l-ar">أي تفاصيل تانية</span><span class="l-en">Anything else</span></label><textarea id="po-notes" name="notes" rows="3"></textarea></div>
         <p class="err" role="alert" hidden></p>
-        <button class="btn btn-solid submit" type="submit"><span class="l-ar">مراجعة البيانات</span><span class="l-en">Review details</span></button>
+        <button class="btn btn-solid submit" type="submit"><span class="l-ar">إرسال</span><span class="l-en">Submit</span></button>
         <div class="review" hidden>
           <p class="review-title"><span class="l-ar">راجع البيانات وابعتها</span><span class="l-en">Check the details and send</span></p>
           <pre class="summary"></pre>
@@ -707,6 +707,7 @@ function go(){var h=(location.hash||'').slice(1);if(/-en$/.test(h)&&m[h.slice(0,
         err.textContent=L[lang][f.miss];err.hidden=false;if(missing.length)$(missing[0]).focus();return}
       if(v(f.phone).replace(/[^\d]/g,'').length<10){$(f.phone).classList.add('bad');err.textContent=L[lang].badPhone;err.hidden=false;$(f.phone).focus();return}
       err.hidden=true; show(f); review.hidden=false;
+      var sa=review.querySelector('.send-wa'); if(sa) sa.click();
       review.scrollIntoView({behavior:matchMedia('(prefers-reduced-motion: reduce)').matches?'auto':'smooth',block:'nearest'});
     });
   });
@@ -946,6 +947,8 @@ html body{background:radial-gradient(900px 420px at 100% -5%,rgba(201,162,74,.18
 .dob-row select{font:inherit;font-size:15px;padding:10px 8px;border:1px solid var(--line);border-radius:10px;background:var(--surface);color:var(--ink);min-width:0;width:100%}
 .dob-lbl{font-family:var(--display);font-weight:600;font-size:14px}
 .dob-note{font-size:12.5px;color:var(--muted)}
+.seg input[type=radio]{position:static!important;inset:auto!important;width:18px!important;height:18px!important;flex:none!important;margin:0!important}
+.seg label{white-space:nowrap}
 </style>
 <script>
 (function(){
